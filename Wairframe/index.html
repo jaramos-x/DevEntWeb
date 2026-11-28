@@ -27,7 +27,7 @@
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg></button>
       <nav class="nav-links" aria-label="Navegación principal"><a class="active" href="#inicio">Inicio</a><a
-          href="#destinos">Destinos</a><a href="#paquetes">Paquetes</a><a href="#nosotros">Nosotros</a><a
+          href="#reservas">Reservas</a><a href="#destinos">Destinos</a><a href="#paquetes">Paquetes</a><a href="#nosotros">Nosotros</a><a
           href="#blog">Consejos</a><a class="nav-cta"
           href="https://wa.me/51950847334?text=Hola%20LandAndes%2C%20quiero%20planificar%20un%20viaje" target="_blank"
           rel="noopener">Planifica tu viaje <span>↗</span></a></nav>
@@ -70,6 +70,47 @@
               <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z" />
               <circle cx="12" cy="10" r="2.5" />
             </svg></span><span><b>Experiencias locales</b><small>Conoce el Perú auténtico</small></span></div>
+      </div>
+    </section>
+    <section class="booking" id="reservas">
+      <div class="section-wrap">
+        <div class="booking-intro">
+          <div><span class="eyebrow">Planifica tu salida</span><h2>Tu próxima aventura empieza aquí</h2>
+            <p>Busca una ruta, explora nuestras ofertas y consulta tu viaje con el equipo local.</p>
+          </div>
+        </div>
+        <form class="booking-search" id="booking-search">
+          <label>Origen<input name="origen" type="text" placeholder="Ciudad de salida" required></label>
+          <label>Destino<input name="destino" type="text" placeholder="¿A dónde quieres ir?" required></label>
+          <label>Fecha de ida<input name="fecha" type="date" required></label>
+          <label>Pasajeros<input name="pasajeros" type="number" min="1" max="20" value="1" required></label>
+          <button class="btn btn-primary" type="submit">Buscar viaje <span>→</span></button>
+        </form>
+        <div class="booking-layout">
+          <div class="booking-main">
+            <div class="booking-offers-head"><div><h3>Ofertas temporales</h3><p>Inspírate y consulta disponibilidad para tus fechas.</p></div><a class="view-all" href="#destinos">Ver destinos&nbsp; →</a></div>
+            <div class="booking-cards">
+              <article class="booking-card"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Paisaje de montaña en los Andes"><div class="booking-card-body"><span class="booking-tag">ANDES · AVENTURA</span><h4>Cusco</h4><div class="booking-card-foot"><span>Ruta de montaña y cultura</span><a href="#contacto" data-reserve="Cusco">Consultar <b>→</b></a></div></div></article>
+              <article class="booking-card"><img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Paisaje histórico de Machu Picchu"><div class="booking-card-body"><span class="booking-tag">PATRIMONIO · HISTORIA</span><h4>Machu Picchu</h4><div class="booking-card-foot"><span>Una visita que recordarás</span><a href="#contacto" data-reserve="Machu Picchu">Consultar <b>→</b></a></div></div></article>
+              <article class="booking-card"><img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Playa tranquila y mar"><div class="booking-card-body"><span class="booking-tag">DESCANSO · COSTA</span><h4>Playas del norte</h4><div class="booking-card-foot"><span>Sol, mar y días sin prisa</span><a href="#contacto" data-reserve="Playas del norte">Consultar <b>→</b></a></div></div></article>
+              <article class="booking-card"><img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Catarata rodeada de vegetación"><div class="booking-card-body"><span class="booking-tag">NATURALEZA · SELVA</span><h4>Cataratas</h4><div class="booking-card-foot"><span>Senderos y paisajes verdes</span><a href="#contacto" data-reserve="Cataratas">Consultar <b>→</b></a></div></div></article>
+            </div>
+          </div>
+          <aside class="booking-aside" aria-label="Servicios de viaje">
+            <section class="aside-card"><span class="aside-kicker">Rutas populares</span><h3>Próximas salidas</h3><p class="aside-copy">Consulta fechas y lugares disponibles para estas rutas.</p>
+              <ul class="departure-list">
+                <li><span>Arequipa <i>→</i> Cusco</span><a href="#contacto" data-route="Arequipa a Cusco">Consultar</a></li>
+                <li><span>Arequipa <i>→</i> Lima</span><a href="#contacto" data-route="Arequipa a Lima">Consultar</a></li>
+                <li><span>Cusco <i>→</i> Puno</span><a href="#contacto" data-route="Cusco a Puno">Consultar</a></li>
+                <li><span>Lima <i>→</i> Ica</span><a href="#contacto" data-route="Lima a Ica">Consultar</a></li>
+              </ul>
+            </section>
+            <section class="aside-card tracking-card"><span class="aside-kicker">¿Ya reservaste?</span><h3>Consulta tu reserva</h3><p class="aside-copy">Envíanos tu código y te ayudamos a revisar los detalles de tu viaje.</p>
+              <form id="reservation-lookup"><label for="reservation-code">Código de reserva</label><div class="tracking-field"><input id="reservation-code" name="codigo" type="text" placeholder="Ej. LA-2048" required><button type="submit" aria-label="Consultar reserva">→</button></div><small>La consulta se realiza directamente por WhatsApp.</small></form>
+            </section>
+            <section class="group-card"><span class="group-mark">✦</span><h3>Viaja en grupo</h3><p>Organizamos salidas para empresas, colegios, familias y amigos.</p><a href="https://wa.me/51950847334?text=Hola%20LandAndes%2C%20quiero%20organizar%20un%20viaje%20grupal" target="_blank" rel="noopener">Cotizar viaje grupal&nbsp; →</a></section>
+          </aside>
+        </div>
       </div>
     </section>
     <section class="offers" id="destinos">
@@ -264,7 +305,21 @@
         LandAndes</span><span>Hecho con cariño en Perú 🇵🇪</span><a href="https://wa.me/51950847334" target="_blank"
         rel="noopener">WhatsApp&nbsp; ↗</a></div>
   </footer>
-  <script>const menu = document.querySelector('.menu'), nav = document.querySelector('.nav-links'); menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', open) }); nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false') })); document.querySelectorAll('.heart').forEach(b => b.addEventListener('click', () => { const liked = b.textContent === '♥'; b.textContent = liked ? '♡' : '♥'; b.style.color = liked ? '#59645b' : '#e15c61'; b.setAttribute('aria-pressed', String(!liked)) })); document.querySelectorAll('[data-interest]').forEach(link => link.addEventListener('click', () => { document.querySelector('[name="servicio"]').value = link.dataset.interest === 'Hoteles' ? 'Hotel' : link.dataset.interest === 'Airbnb y casas' ? 'Airbnb o casa' : link.dataset.interest === 'Tours y excursiones' ? 'Tours y excursiones' : 'Paquete completo' })); document.querySelector('#trip-form').addEventListener('submit', event => { event.preventDefault(); const data = new FormData(event.currentTarget); const message = ['Hola LandAndes, quiero consultar por un viaje.', '', `Nombre: ${data.get('nombre')}`, `Correo: ${data.get('correo')}`, `Servicio: ${data.get('servicio')}`, `Fecha: ${data.get('fecha') || 'Por definir'}`, `Detalles: ${data.get('detalle')}`].join('\n'); window.open('https://wa.me/51950847334?text=' + encodeURIComponent(message), '_blank', 'noopener') });</script>
+  <script>const menu = document.querySelector('.menu'), nav = document.querySelector('.nav-links'); menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', open) }); nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false') })); document.querySelectorAll('.heart').forEach(b => b.addEventListener('click', () => { const liked = b.textContent === '♥'; b.textContent = liked ? '♡' : '♥'; b.style.color = liked ? '#59645b' : '#e15c61'; b.setAttribute('aria-pressed', String(!liked)) })); document.querySelectorAll('[data-interest]').forEach(link => link.addEventListener('click', () => { document.querySelector('[name="servicio"]').value = link.dataset.interest === 'Hoteles' ? 'Hotel' : link.dataset.interest === 'Airbnb y casas' ? 'Airbnb o casa' : link.dataset.interest === 'Tours y excursiones' ? 'Tours y excursiones' : 'Paquete completo' })); document.querySelector('#trip-form').addEventListener('submit', event => { event.preventDefault(); const data = new FormData(event.currentTarget); const message = ['Hola LandAndes, quiero consultar por un viaje.', '', `Nombre: ${data.get('nombre')}`, `Correo: ${data.get('correo')}`, `Servicio: ${data.get('servicio')}`, `Fecha: ${data.get('fecha') || 'Por definir'}`, `Detalles: ${data.get('detalle')}`].join('\n'); window.open('https://wa.me/51950847334?text=' + encodeURIComponent(message), '_blank', 'noopener') });</script><script>
+  const openLandAndesWhatsApp = (message) => window.open('https://wa.me/51950847334?text=' + encodeURIComponent(message), '_blank', 'noopener');
+  document.querySelector('#booking-search').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    openLandAndesWhatsApp(['Hola LandAndes, quiero consultar esta ruta:', '', 'Origen: ' + data.get('origen'), 'Destino: ' + data.get('destino'), 'Fecha: ' + data.get('fecha'), 'Pasajeros: ' + data.get('pasajeros')].join('\n'));
+  });
+  document.querySelectorAll('[data-reserve]').forEach((link) => link.addEventListener('click', () => openLandAndesWhatsApp('Hola LandAndes, quiero consultar disponibilidad para ' + link.dataset.reserve + '.')));
+  document.querySelectorAll('[data-route]').forEach((link) => link.addEventListener('click', () => openLandAndesWhatsApp('Hola LandAndes, quisiera consultar próximas salidas para la ruta ' + link.dataset.route + '.')));
+  document.querySelector('#reservation-lookup').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const code = new FormData(event.currentTarget).get('codigo');
+    openLandAndesWhatsApp('Hola LandAndes, ¿me ayudan a revisar mi reserva? Mi código es ' + code + '.');
+  });
+</script>
 </body>
 
 </html>
