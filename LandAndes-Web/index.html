@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description"
+    content="Descubre el Perú con LandAndes. Rutas cuidadas, paisajes inolvidables y ayuda cercana para planear tu próximo viaje.">
+  <title>LandAndes | El gusto de viajar empieza aquí</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="Procesar.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#inicio" aria-label="LandAndes, inicio">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32">
+            <path d="m4 24 8-15 5 9 3-5 8 11H4Z" />
+            <path d="m11 24 5-9 7 9" />
+          </svg></span>
+        <span>Land<span>Andes</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+        aria-controls="main-nav"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <a class="active" href="#inicio">Inicio</a>
+        <a href="#reservas">Reservas</a>
+        <a href="#destinos">Destinos</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#consejos">Consejos</a>
+        <a class="nav-cta" href="https://wa.me/51950847334?text=Hola%20LandAndes%2C%20quiero%20planificar%20un%20viaje"
+          target="_blank" rel="noopener noreferrer">Planifica tu viaje <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Descubre el Perú con nosotros</p>
+        <h1 id="hero-title">El gusto de viajar <em>empieza aquí.</em></h1>
+        <p class="hero-description">Rutas pensadas para ti, paisajes que se quedan contigo y cada detalle resuelto antes
+          de partir.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#destinos">Explorar destinos <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary"
+            href="https://wa.me/51950847334?text=Hola%20LandAndes%2C%20quiero%20conversar%20sobre%20mi%20viaje"
+            target="_blank" rel="noopener noreferrer">Hablemos</a>
+        </div>
+        <div class="social-proof" aria-label="Calificación 4.9 de 5 por viajeros">
+          <div class="avatar-stack" aria-hidden="true"><span>V</span><span>M</span><span>A</span></div>
+          <div>
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <p><strong>4.9/5</strong> · viajeros felices</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Paisajes del Perú">
+        <div class="carousel" data-carousel aria-roledescription="carrusel" aria-label="Paisajes del Perú">
+          <div class="slides">
+            <figure class="hero-slide is-active" aria-hidden="false" data-title="Machu Picchu, Cusco"
+              data-alt="Ciudadela de Machu Picchu entre montañas y nubes">
+              <img src="imagenes/machu-picchu.jpg" alt="Ciudadela de Machu Picchu entre montañas y nubes"
+                fetchpriority="high">
+            </figure>
+            <figure class="hero-slide" aria-hidden="true" data-title="Valle Sagrado, Cusco"
+              data-alt="Paisaje andino del Valle Sagrado">
+              <img src="imagenes/valle-sagrado.jpg" alt="Paisaje andino del Valle Sagrado" loading="lazy">
+            </figure>
+            <figure class="hero-slide" aria-hidden="true" data-title="Montañas del Perú"
+              data-alt="Cumbres de los Andes bajo un cielo despejado">
+              <img src="imagenes/andes.jpg" alt="Cumbres de los Andes bajo un cielo despejado" loading="lazy">
+            </figure>
+            <figure class="hero-slide" aria-hidden="true" data-title="Costa peruana"
+              data-alt="Playa de la costa peruana junto al mar">
+              <img src="imagenes/costa-norte.jpg" alt="Playa de la costa peruana junto al mar" loading="lazy">
+            </figure>
+            <figure class="hero-slide" aria-hidden="true" data-title="Naturaleza del Perú"
+              data-alt="Cascada rodeada de vegetación tropical">
+              <img src="imagenes/catarata.jpg" alt="Cascada rodeada de vegetación tropical" loading="lazy">
+            </figure>
+          </div>
+          <div class="image-shade"></div>
+          <div class="purpose-badge"><span aria-hidden="true">✦</span> Viajes con propósito</div>
+          <div class="slide-caption" aria-live="polite"><span>Tu próxima historia comienza aquí</span><strong
+              data-caption>Machu Picchu, Cusco</strong></div>
+          <div class="carousel-controls" aria-label="Controles de fotografías">
+            <button class="carousel-arrow" type="button" data-previous aria-label="Foto anterior">‹</button>
+            <div class="carousel-dots" role="group" aria-label="Elegir fotografía">
+              <button class="carousel-dot is-active" type="button" aria-label="Mostrar foto 1: Machu Picchu, Cusco"
+                aria-pressed="true"></button>
+              <button class="carousel-dot" type="button" aria-label="Mostrar foto 2: Valle Sagrado, Cusco"
+                aria-pressed="false"></button>
+              <button class="carousel-dot" type="button" aria-label="Mostrar foto 3: Montañas del Perú"
+                aria-pressed="false"></button>
+              <button class="carousel-dot" type="button" aria-label="Mostrar foto 4: Costa peruana"
+                aria-pressed="false"></button>
+              <button class="carousel-dot" type="button" aria-label="Mostrar foto 5: Naturaleza del Perú"
+                aria-pressed="false"></button>
+            </div>
+            <button class="carousel-arrow" type="button" data-next aria-label="Foto siguiente">›</button>
+            <button class="carousel-pause" type="button" data-pause aria-label="Pausar carrusel"
+              aria-pressed="false">Ⅱ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUNTO DE ENGANCHE: tu compañero puede crear aquí la sección de destinos y conservar id="destinos". -->
+    <div id="destinos" class="destinos-hook" aria-hidden="true"></div>
+  </main>
+
+  <footer class="site-footer"><span>Land<span>Andes</span></span><span>Viaja a tu manera. Nosotros te
+      acompañamos.</span></footer>
+</body>
+
+</html>
