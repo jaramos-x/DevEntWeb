@@ -36,8 +36,7 @@
         <a href="#paquetes">Paquetes</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#consejos">Consejos</a>
-        <a class="nav-cta" href="https://wa.me/51950847334?text=Hola%20LandAndes%2C%20quiero%20planificar%20un%20viaje"
-          target="_blank" rel="noopener noreferrer">Planifica tu viaje <span aria-hidden="true">↗</span></a>
+        <a class="nav-cta" href="#reservas" rel="">Planifica tu viaje <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -114,6 +113,124 @@
         </div>
       </div>
     </section>
+    <!----------------------------------------reserva--------------------------------------------->
+    <section class="booking" id="reservas">
+      <div class="section-wrap">
+        <div class="booking-intro">
+          <div>
+            <span class="eyebrow">Planifica tu salida</span>
+            <h2>Tu próxima aventura empieza aquí</h2>
+            <p>Busca una ruta, explora nuestras ofertas y consulta tu viaje con el equipo local.</p>
+          </div>
+        </div>
+        <form class="booking-search" id="booking-search">
+          <label>
+            Origen
+            <input id="origen" name="origen" type="text" placeholder="Ciudad de salida" required>
+          </label>
+          <label>
+            Destino
+            <input id="destino" name="destino" type="text" placeholder="¿A dónde quieres ir?" required>
+          </label>
+          <label>
+            Fecha de ida
+            <input id="fecha" name="fecha" type="date" required>
+          </label>
+          <label>
+            Pasajeros
+            <input id="pasajeros" name="pasajeros" type="number" min="1" max="20" step="1" value="1" required>
+          </label>
+          <button class="btn btn-primary" type="submit">Buscar viaje <span>→</span></button>
+        </form>
+        <div class="booking-layout">
+          <div class="booking-main">
+            <div class="booking-offers-head">
+              <div><h3>Ofertas temporales</h3>
+                <p>Inspírate y consulta disponibilidad para tus fechas.</p>
+              </div>
+              <a class="view-all" href="#destinos">Ver destinos&nbsp; →</a>
+            </div>
+            <div class="booking-cards">
+              <article class="booking-card"><img src="./imagenes/cuzco.jpg" alt="Cuzco">
+                <div class="booking-card-body">
+                  <span class="booking-tag">ANDES · AVENTURA</span>
+                  <h4>Cusco</h4><div class="booking-card-foot">
+                    <span>Ruta de montaña y cultura</span>
+                    <a href="#contacto" data-reserve="Cusco">Consultar <b>→</b></a>
+                  </div>
+                  </div>
+                  </article>
+              <article class="booking-card"><img src="./imagenes/machu-picchu.jpg" alt="Paisaje histórico de Machu Picchu">
+                <div class="booking-card-body">
+                  <span class="booking-tag">PATRIMONIO · HISTORIA</span>
+                  <h4>Machu Picchu</h4>
+                  <div class="booking-card-foot">
+                    <span>Una visita que recordarás</span>
+                    <a href="#contacto" data-reserve="Machu Picchu">Consultar <b>→</b></a>
+                  </div>
+                </div>
+              </article>
+              <article class="booking-card"><img src="./imagenes/costa-norte.jpg" alt="Playa tranquila y mar">
+                <div class="booking-card-body">
+                  <span class="booking-tag">DESCANSO · COSTA</span>
+                  <h4>Playas del norte</h4>
+                  <div class="booking-card-foot">
+                    <span>Sol, mar y días sin prisa</span>
+                    <a href="#contacto" data-reserve="Playas del norte">Consultar <b>→</b></a>
+                  </div>
+                </div>
+              </article>
+              <article class="booking-card"><img src="./imagenes/catarata.jpg" alt="Catarata rodeada de vegetación">
+                <div class="booking-card-body">
+                  <span class="booking-tag">NATURALEZA · SELVA</span>
+                  <h4>Cataratas</h4>
+                  <div class="booking-card-foot">
+                    <span>Senderos y paisajes verdes</span>
+                    <a href="#contacto" data-reserve="Cataratas">Consultar <b>→</b></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <aside class="booking-aside" aria-label="Servicios de viaje">
+            <section class="aside-card">
+              <span class="aside-kicker">Rutas populares</span>
+              <h3>Próximas salidas</h3>
+              <p class="aside-copy">Consulta fechas y lugares disponibles para estas rutas.</p>
+              <ul class="departure-list">
+                <li><span>Arequipa <i>→</i> Cusco</span><a href="" data-route="Arequipa a Cusco">Consultar</a></li>
+                <li><span>Arequipa <i>→</i> Lima</span><a href=""  data-route="Arequipa a Lima">Consultar</a></li>
+                <li><span>Cusco <i>→</i> Puno</span><a href=""  data-route="Cusco a Puno">Consultar</a></li>
+                <li><span>Lima <i>→</i> Ica</span><a href=""  data-route="Lima a Ica">Consultar</a></li>
+              </ul>
+            </section>
+            <section class="aside-card tracking-card">
+              <span class="aside-kicker">¿Ya reservaste?</span>
+              <h3>Consulta tu reserva</h3>
+              <p class="aside-copy">Envíanos tu código y te ayudamos a revisar los detalles de tu viaje.</p>
+              <form id="reservation-lookup">
+                <label for="reservation-code">Código de reserva</label>
+                <div class="tracking-field">
+                  <input id="reservation-code" name="codigo" type="text" placeholder="Ej. LA-2048" required>
+                  <button type="submit" aria-label="Consultar reserva">→</button>
+                </div><small>La consulta se realiza directamente por WhatsApp.</small>
+              </form>
+            </section>
+            <section class="group-card">
+              <span class="group-mark">✦</span>
+              <h3>Viaja en grupo</h3>
+              <p>Organizamos salidas para empresas, colegios, familias y amigos.</p>
+              <a href="#contacto"  data-group  rel="noopener">Cotizar viaje grupal&nbsp; →</a></section>
+          </aside>
+        </div>
+      </div>
+    </section>
+<!---------------------------------------------------fin reserva----------------------------------------------->
+
+
+
+
+
 
     <!-- PUNTO DE ENGANCHE: tu compañero puede crear aquí la sección de destinos y conservar id="destinos". -->
     <div id="destinos" class="destinos-hook" aria-hidden="true"></div>

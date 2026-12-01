@@ -62,4 +62,39 @@
     nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", close));
     document.addEventListener("keydown", (event) => { if (event.key === "Escape") close(); });
   }
+  
+/*------------------------------------reserva---------------------------------*/
+  const fecha = document.querySelector('#fecha').value;
+  const fechaInput = document.querySelector('#fecha');
+  const hoy = new Date();
+  const fechaActual = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+  fechaInput.setAttribute('min', fechaActual);
+  const pasajeros = document.querySelector('#pasajeros').value;
+
+  const mensaje = 'Hola LandAndes, quisiera consultar disponibilidad para un viaje.\n\n' +'Origen: ' + origen + '\n' +'Destino: ' + destino + '\n' +'Fecha de ida: ' + fecha + '\n' +'Pasajeros: ' + pasajeros;
+  const telefono = '51950847334';
+  const url = 'https://wa.me/' + telefono + '?text=' + encodeURIComponent(mensaje);
+  
+  const openLandAndesWhatsApp = (message) => window.open('https://wa.me/51950847334?text=' + encodeURIComponent(message), '_blank', 'noopener');
+  document.querySelector('#booking-search').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    openLandAndesWhatsApp(['Hola LandAndes, quiero consultar esta ruta:', '', 'Origen: ' + data.get('origen'), 'Destino: ' + data.get('destino'), 'Fecha: ' + data.get('fecha'), 'Pasajeros: ' + data.get('pasajeros')].join('\n'));
+  });
+  document.querySelectorAll('[data-reserve]').forEach((link) => link.addEventListener('click', () => 
+    openLandAndesWhatsApp('Hola LandAndes, quiero consultar disponibilidad para ' + link.dataset.reserve + '.')));
+
+  document.querySelectorAll('[data-route]').forEach((link) => link.addEventListener('click', () => 
+    openLandAndesWhatsApp('Hola LandAndes, quisiera consultar próximas salidas para la ruta ' + link.dataset.route + '.')));
+
+  document.querySelector('#reservation-lookup').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const code = new FormData(event.currentTarget).get('codigo');
+    openLandAndesWhatsApp('Hola LandAndes, ¿me ayudan a revisar mi reserva? Mi código es ' + code + '.');
+  });
+  document.querySelectorAll('[data-group]').forEach((link) => link.addEventListener('click', () => 
+    openLandAndesWhatsApp('Hola LandAndes, quiero organizar un viaje grupal.')));
+/*-----------------------------------fin-reserva---------------------------------*/
+
+
 })();
