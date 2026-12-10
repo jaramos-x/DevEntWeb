@@ -229,9 +229,6 @@
 
 
 
-
-
-
     <!-- PUNTO DE ENGANCHE: tu compañero puede crear aquí la sección de destinos y conservar id="destinos". -->
     
     <section id="destinos" style="width: 100%; background-color: #F6F6F2;">
@@ -243,7 +240,22 @@
       </iframe>
     </section>
 
+    <!-- PUNTO DE ENGANCHE: tu compañero puede crear aquí la sección de nosotros y conservar id="nosotros". -->
 
+    <section id="nosotros" style="width: 100%; background-color: #F6F6F2;">
+      <iframe 
+        id="iframeNosotros"     
+        src="nosotros/index.html" 
+        style="width: 100%; height: 980px; border: none; display: block;"
+        scrolling="no"
+        title="Nosotros">
+      </iframe>
+    </section>
+
+    <!-- PUNTO DE ENGANCHE: tu compañero puede crear aquí la sección de consejos y conservar id="consejos". -->
+
+
+    
 
   </main>
 
@@ -265,7 +277,20 @@
         }
       }
     });
+    
+    const iframeNosotros = document.getElementById('iframeNosotros');
+  function ajustarAlturaNosotros() {
+    if (iframeNosotros && iframeNosotros.contentWindow) {
+      const alturaReal = iframeNosotros.contentWindow.document.documentElement.scrollHeight;
+      if (alturaReal > 0) {
+        iframeNosotros.style.height = (alturaReal + 30) + 'px';
+      }
+    }
+  }
+  iframeNosotros.onload = ajustarAlturaNosotros;
+  window.addEventListener('resize', ajustarAlturaNosotros);
   </script>
+
 </body>
 </body>
 

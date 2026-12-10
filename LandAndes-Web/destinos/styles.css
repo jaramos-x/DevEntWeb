@@ -42,7 +42,7 @@
 /* Tarjetas */
 .la-destino-card {
   border: 1px solid var(--la-borde);
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
