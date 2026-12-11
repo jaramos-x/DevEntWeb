@@ -1,0 +1,440 @@
+:root {
+  --verde-oscuro: #2e7d32 ;
+  --verde-medio: #2e5a40;
+  --verde-suave: #edf4ef;
+  --texto-principal: #1c201d;
+  --texto-secundario: #636b65;
+  --borde-suave: #e2e8e4;
+  --blanco: #ffffff;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #F6F6F2;
+  color: var(--texto-principal);
+}
+.nosotros-section {
+  padding: 80px 24px 100px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.nosotros-container {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.subtitulo-linea {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--verde-oscuro);
+  margin-bottom: 16px;
+}
+.subtitulo-linea::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background-color: var(--verde-oscuro);
+}
+.titulo-principal {
+  font-family: 'Lora', serif;
+  font-size: 2.6rem;
+  line-height: 1.15;
+  color: var(--texto-principal);
+  margin-bottom: 20px;
+}
+.descripcion {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--texto-secundario);
+  margin-bottom: 28px;
+}
+.estadisticas-grid {
+  display: flex;
+  gap: 32px;
+  padding: 20px 0;
+  border-top: 1px solid var(--borde-suave);
+  border-bottom: 1px solid var(--borde-suave);
+  margin-bottom: 28px;
+}
+.stat-item span {
+  font-family: 'Lora', serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--verde-oscuro);
+}
+.stat-item p {
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+  margin-top: 2px;
+}
+.galeria-collage {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.img-box {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  height: 180px;
+  box-shadow: 0 8px 20px rgba(29, 59, 42, 0.08);
+}
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.img-box:hover img {
+  transform: scale(1.06);
+}
+.badge-foto {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  color: var(--verde-oscuro);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.btn-conoce {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--verde-oscuro);
+  text-decoration: none;
+  transition: gap 0.3s ease;
+}
+.btn-conoce:hover {
+  gap: 14px;
+}
+
+.nosotros-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.valor-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde-suave);
+  border-radius: 18px;
+  padding: 26px 22px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* 1. Imagen de fondo (Capa 0) */
+.card-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.90;
+  pointer-events: none; 
+  transition: transform 0.5s ease, opacity 0.35s ease;
+}
+.card-bg-velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+  transition: background 0.35s ease;
+}
+
+/* 3. Todos los textos e íconos siempre arriba del velo (Capa 3) */
+.card-content,
+.icono-box,
+.valor-card h3,
+.valor-card p,
+.extra-info {
+  position: relative;
+  z-index: 3;
+}
+
+/* Ícono en reposo */
+.icono-box {
+  width: 46px;
+  height: 46px;
+  background-color: #ffffff;
+  color: var(--verde-oscuro);
+  border: 2px solid var(--verde-oscuro);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s ease;
+}
+
+.valor-card h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #111c16;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+  transition: color 0.3s ease;
+}
+.valor-card p {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #243029;
+  line-height: 1.5;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+  transition: color 0.3s ease;
+}
+.extra-info {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;  
+  transition: all 0.35s ease;
+}
+
+/* ==========================================
+   ESTADOS HOVER Y ACTIVO (AL DAR CLIC)
+   ========================================== */
+.valor-card:hover,
+.valor-card.active {
+  border-color: var(--verde-oscuro);
+  box-shadow: 0 12px 28px rgba(29, 59, 42, 0.18);
+  transform: translateY(-4px);
+}
+
+.valor-card:hover .card-bg-img,
+.valor-card.active .card-bg-img {
+  opacity: 0.95;
+  transform: scale(1.06);
+}
+
+.valor-card.active .card-bg-velo {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 58, 38, 0.48) 0%,
+    rgba(18, 44, 29, 0.70) 100%
+  );
+}
+
+.valor-card:hover .icono-box,
+.valor-card.active .icono-box {
+  background-color: var(--verde-oscuro);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Letras blancas al final de la hoja para que nada las sobrescriba */
+.valor-card.active h3 {
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.valor-card.active p {
+  color: #f0f7f2;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.valor-card.active .extra-info {
+  max-height: 300px;
+  opacity: 1;
+  margin-top: 12px;
+  padding-top: 10px;
+  color: #ffffff;
+  border-top: 1px dashed rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Modal Equipo */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 33, 24, 0.72);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.abierto {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Caja blanca del Modal */
+.modal-contenido {
+  background: var(--blanco);
+  border-radius: 24px;
+  max-width: 920px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 40px 36px;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.35s ease;
+}
+
+.modal-overlay.abierto .modal-contenido {
+  transform: translateY(0) scale(1);
+}
+
+#modalTitulo, 
+.titulo-seccion {
+  width: 100%;
+  max-width: 100%; 
+  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+  text-align: center; 
+  width: 100%;
+  margin: 8px auto 24px auto; 
+  padding: 0 24px;                      
+  box-sizing: border-box;
+  white-space: nowrap; 
+}
+
+/* Botón cerrar (X) */
+.modal-cerrar {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--borde-suave);
+  background: var(--verde-suave);
+  color: var(--verde-oscuro);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.modal-cerrar:hover {
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+}
+
+/* Cabecera del Modal */
+.modal-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 32px auto;
+}
+
+.modal-header h2 {
+  font-family: 'Lora', serif !important;
+  font-size: 40px !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+  color: var(--texto-principal);
+  margin-bottom: 12px;
+}
+
+.modal-header p {
+  font-size: 0.95rem;
+  color: var(--texto-secundario);
+  line-height: 1.55;
+}
+
+/* Grid de integrantes del equipo */
+.equipo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.miembro-card {
+  border: 1px solid var(--borde-suave);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--blanco);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.miembro-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(29, 59, 42, 0.08);
+}
+
+.miembro-foto {
+  position: relative;
+  height: 210px;
+}
+
+.miembro-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge-rol {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.miembro-info {
+  padding: 20px;
+}
+
+.miembro-info h3 {
+  font-size: 1.12rem;
+  color: var(--texto-principal);
+  margin-bottom: 4px;
+}
+
+.miembro-info .experiencia {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--verde-medio);
+  margin-bottom: 10px;
+}
+
+.miembro-info p {
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+  line-height: 1.5;
+}

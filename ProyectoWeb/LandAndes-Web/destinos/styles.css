@@ -1,0 +1,167 @@
+:root {
+  --la-bg-crema: #F6F6F2;
+  --la-verde: #439A46;
+  --la-verde-oscuro: #2E7D32;
+  --la-texto-oscuro: #1C201D;
+  --la-texto-gris: #636B65;
+  --la-borde: #E4E6E1;
+}
+
+.la-destinos-section {
+  background-color: var(--la-bg-crema);
+  color: var(--la-texto-oscuro);
+}
+
+/* Eyebrow verde */
+.la-eyebrow {
+  color: var(--la-verde);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.la-eyebrow-line {
+  width: 28px;
+  height: 2.5px;
+  background-color: var(--la-verde);
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.la-section-title {
+  font-size: 2.25rem;
+  color: var(--la-texto-oscuro);
+  letter-spacing: -0.02em;
+}
+
+.la-section-subtitle {
+  color: var(--la-texto-gris);
+  font-size: 1.05rem;
+}
+
+/* Tarjetas */
+.la-destino-card {
+  border: 1px solid var(--la-borde);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.la-destino-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--la-verde);
+  box-shadow: 0 12px 28px rgba(28, 32, 29, 0.08);
+}
+
+.la-card-img-box {
+  height: 195px;
+  overflow: hidden;
+  background-color: #E2E5DF;
+}
+
+.la-card-img-box img {
+  transition: transform 0.4s ease;
+}
+
+.la-destino-card:hover .la-card-img-box img {
+  transform: scale(1.04);
+}
+
+/* Pestaña blanca sobre la imagen */
+.la-card-tab {
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  background-color: #FFFFFF;
+  color: var(--la-texto-oscuro);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 10px 10px 0 0;
+}
+
+.la-card-title {
+  font-size: 1.15rem;
+  color: var(--la-texto-oscuro);
+  transition: color 0.2s ease;
+}
+
+.la-destino-card:hover .la-card-title {
+  color: var(--la-verde);
+}
+
+.la-card-text {
+  font-size: 0.88rem;
+  color: var(--la-texto-gris);
+}
+
+/* Modal Bootstrap personalizado */
+.la-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  background-color: #FFFFFF;
+  padding: 0.6rem;
+  border-radius: 50%;
+  opacity: 0.95;
+}
+
+.la-modal-left {
+  min-height: 260px;
+  background-color: #1C201D;
+}
+
+.la-modal-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82), transparent);
+}
+
+.la-badge-verde {
+  background-color: var(--la-verde);
+  font-weight: 700;
+  padding: 0.4em 0.9em;
+}
+
+.la-modal-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--la-verde);
+}
+
+.la-modal-reasons {
+  background-color: var(--la-bg-crema);
+  border-left: 3.5px solid var(--la-verde);
+}
+
+.la-modal-reasons li {
+  font-size: 0.85rem;
+  color: #3D433F;
+  padding-left: 18px;
+  position: relative;
+}
+
+.la-modal-reasons li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--la-verde);
+  font-weight: 700;
+}
+
+.la-btn-planificar {
+  background-color: var(--la-texto-oscuro);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+.la-btn-planificar:hover {
+  background-color: var(--la-verde);
+  color: #FFFFFF;
+}
