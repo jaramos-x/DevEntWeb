@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- =========================================================
+       BLOQUE 1: METADATOS, TIPOGRAFÍA Y ESTILOS DE PLANIFICA
+       Configura codificación, viewport responsive, fuentes de
+       LandAndes, hoja de estilos local y carga diferida de JS.
+       ========================================================= -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planifica tu viaje | LandAndes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="planifica.css">
+  <script src="../reserva.js"></script>
+  <script src="planifica.js" defer></script>
+</head>
+<body>
+  <!-- =========================================================
+       BLOQUE 2: VENTANA FLOTANTE (MODAL) DE PLANIFICA TU VIAJE
+       Permanece oculta por defecto (hidden) hasta que se activa
+       desde el botón "Planifica tu viaje" o mensaje postMessage.
+       ========================================================= -->
+  <div
+    id="planifica-modal"
+    class="planifica-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-planifica"
+    hidden
+  >
+    <!-- Fondo oscuro clicable para cerrar la ventana flotante -->
+    <div class="planifica-backdrop" data-cerrar-planifica></div>
+
+    <main class="planifica-wrap planifica-dialog">
+      <!-- =======================================================
+           BLOQUE 3: CABECERA Y ACCIONES SUPERIORES DEL MODAL
+           Muestra título, botón para reiniciar campos, contador de
+           reservas/carrito y botón de cierre del modal.
+           ======================================================= -->
+      <header class="planifica-header">
+        <div>
+          <span class="eyebrow">A tu medida</span>
+          <h1 id="titulo-planifica">Planifica tu viaje por el Perú</h1>
+          <p class="muted">Ajusta región, días, estilo y extras. Mira tu itinerario y precio actualizarse al instante.</p>
+        </div>
+        <div class="header-acciones">
+          <button type="button" class="btn-outline" id="btn-reset-plan">Reiniciar</button>
+          <button type="button" class="btn-solid" id="btn-ver-reservas">
+            Consulta tu reserva (<span id="contador-reservas-btn">0</span>)
+          </button>
+          <button type="button" class="btn-outline" data-cerrar-planifica aria-label="Cerrar ventana">✕</button>
+        </div>
+      </header>
+
+      <!-- =======================================================
+           BLOQUE 4: CONTENEDOR PRINCIPAL (CONFIGURADOR + RESUMEN)
+           Dividido en dos columnas: controles del viaje a la
+           izquierda y vista previa con itinerario a la derecha.
+           ======================================================= -->
+      <div id="contenedor-planifica" class="planifica-grid">
+        <!-- =====================================================
+             BLOQUE 4A: FORMULARIO DE CONFIGURACIÓN PERSONALIZADA
+             Recolecta región, duración, estilo, alojamiento,
+             extras, fecha y datos de contacto del pasajero.
+             ===================================================== -->
+        <section class="panel-controles" aria-label="Configurar viaje">
+          <form id="form-planifica" novalidate>
+            <!-- Paso 1: Selección de región -->
+            <div class="bloque">
+              <label for="sel-region">1. Región principal</label>
+              <select id="sel-region">
+                <option value="cusco">Cusco y Valle Sagrado</option>
+                <option value="andes">Andes y Cordillera</option>
+                <option value="selva">Selva Alta (Chanchamayo / Oxapampa)</option>
+                <option value="costa">Costa Norte (Máncora / Punta Sal)</option>
+              </select>
+            </div>
+
+            <!-- Paso 2: Duración en días/noches -->
+            <div class="bloque">
+              <div class="label-fila">
+                <label for="rng-dias">2. Duración del viaje</label>
+                <strong id="texto-dias">4 días / 3 noches</strong>
+              </div>
+              <input type="range" id="rng-dias" min="2" max="10" value="4">
+            </div>
+
+            <!-- Paso 3: Estilo de viaje (chips interactivos) -->
+            <div class="bloque">
+              <p class="bloque-titulo">3. Estilo de viaje</p>
+              <div class="chips-grupo" id="grupo-estilos">
+                <button type="button" class="chip-btn is-active" data-estilo="cultura">Cultura e historia</button>
+                <button type="button" class="chip-btn" data-estilo="aventura">Aventura y trekking</button>
+                <button type="button" class="chip-btn" data-estilo="naturaleza">Naturaleza y descanso</button>
+              </div>
+            </div>
+
+            <!-- Paso 4: Nivel de alojamiento -->
+            <div class="bloque">
+              <p class="bloque-titulo">4. Nivel de alojamiento</p>
+              <div class="opciones-grid" id="grupo-alojamiento">
+                <label class="opcion-card is-selected">
+                  <input type="radio" name="alojamiento" value="estandar" checked>
+                  <span>Estándar</span>
+                  <small>Hoteles locales verificados</small>
+                </label>
+                <label class="opcion-card">
+                  <input type="radio" name="alojamiento" value="boutique">
+                  <span>Boutique</span>
+                  <small>Encanto local y mejor ubicación</small>
+                </label>
+                <label class="opcion-card">
+                  <input type="radio" name="alojamiento" value="superior">
+                  <span>Superior</span>
+                  <small>Máximo confort y servicios</small>
+                </label>
+              </div>
+            </div>
+
+            <!-- Paso 5: Extras opcionales con recargo por persona -->
+            <div class="bloque">
+              <p class="bloque-titulo">5. Extras opcionales</p>
+              <div class="extras-lista" id="grupo-extras">
+                <label class="extra-item">
+                  <input type="checkbox" value="guia" data-precio="120">
+                  <span>Guía privado</span>
+                  <strong>+S/ 120 / pers.</strong>
+                </label>
+                <label class="extra-item">
+                  <input type="checkbox" value="traslados" data-precio="95">
+                  <span>Traslados privados</span>
+                  <strong>+S/ 95 / pers.</strong>
+                </label>
+                <label class="extra-item">
+                  <input type="checkbox" value="tren" data-precio="180">
+                  <span>Servicio especial de ruta</span>
+                  <strong>+S/ 180 / pers.</strong>
+                </label>
+              </div>
+            </div>
+
+            <!-- Paso 6: Fecha de salida, contacto y pasajeros -->
+            <div class="bloque">
+              <p class="bloque-titulo">6. Fecha y viajeros</p>
+              <div class="fila-2">
+                <div>
+                  <label for="plan-fecha">Fecha de salida</label>
+                  <input type="date" id="plan-fecha" required>
+                </div>
+                <div>
+                  <label for="plan-nombre">Tu nombre</label>
+                  <input type="text" id="plan-nombre" placeholder="Ej. Juan Pérez" required>
+                </div>
+              </div>
+
+              <div class="fila-2">
+                <div>
+                  <label for="plan-telefono">Teléfono</label>
+                  <input type="tel" id="plan-telefono" placeholder="Ej. 987 654 321" required>
+                </div>
+                <div>
+                  <label for="plan-correo">Correo electrónico</label>
+                  <input type="email" id="plan-correo" placeholder="Ej. correo@ejemplo.com" required>
+                </div>
+              </div>
+
+              <div class="fila-2">
+                <div>
+                  <label for="plan-adultos">Adultos</label>
+                  <input type="number" id="plan-adultos" min="1" max="30" value="2" required>
+                </div>
+                <div>
+                  <label for="plan-ninos">Niños</label>
+                  <input type="number" id="plan-ninos" min="0" max="29" value="0" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Envío: guarda en carrito/localStorage, limpia form y cierra modal -->
+            <button type="submit" class="btn-solid btn-full">
+              Registrar reserva personalizada
+            </button>
+            <p id="mensaje-estado" class="mensaje-estado" role="status" aria-live="polite" hidden></p>
+          </form>
+        </section>
+
+        <!-- =====================================================
+             BLOQUE 4B: VISTA PREVIA EN VIVO E ITINERARIO
+             Actualiza precio por persona, total y días sugeridos
+             mientras el usuario modifica el formulario.
+             ===================================================== -->
+        <aside class="panel-resumen" aria-label="Resumen de tu viaje">
+          <div class="resumen-card">
+            <span class="eyebrow">Vista previa en vivo</span>
+            <h2 id="resumen-titulo">Cusco y Valle Sagrado · 4D/3N</h2>
+            <p id="resumen-subtitulo" class="muted">Estilo: Cultura e historia · Alojamiento: Estándar</p>
+
+            <div class="metricas-box">
+              <div>
+                <span>Por persona</span>
+                <strong id="precio-persona">S/ 0.00</strong>
+              </div>
+              <div>
+                <span>Pasajeros</span>
+                <strong id="total-pasajeros">2</strong>
+              </div>
+              <div>
+                <span>Total estimado</span>
+                <strong id="total-viaje" class="destacado">S/ 0.00</strong>
+              </div>
+            </div>
+
+            <h3>Itinerario sugerido</h3>
+            <ul id="lista-itinerario" class="itinerario-preview"></ul>
+          </div>
+        </aside>
+      </div>
+
+      <!-- =======================================================
+           BLOQUE 5: CARRITO / RESERVAS REGISTRADAS
+           Contenedor donde el usuario visualiza las reservas
+           guardadas, puede mantenerlas o eliminarlas.
+           ======================================================= -->
+      <section id="mis-reservas" class="mis-reservas-box" aria-label="Mis reservas registradas" hidden>
+        <div class="mis-reservas-head">
+          <div>
+            <span class="eyebrow">Confirmación inmediata</span>
+            <h2>Mis reservas registradas (<span id="contador-reservas">0</span>)</h2>
+          </div>
+          <button type="button" class="btn-outline" id="btn-nueva-reserva">+ Nuevo viaje</button>
+        </div>
+        <div id="lista-reservas" class="lista-reservas"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

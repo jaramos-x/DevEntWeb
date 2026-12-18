@@ -1,6 +1,12 @@
+/* =========================================================
+   BLOQUE 1: VARIABLES DE DISEÑO Y RESET BASE
+   Define la paleta de LandAndes y corrige el selector
+   universal (en tu original había un "-" en lugar de "*").
+   ========================================================= */
 :root {
   --bg-page: #F6F6F2;
   --surface: #FFFFFF;
+  --surface-soft: #EAF3ED;
   --text-main: #18221D;
   --text-muted: #5C6862;
   --primary: #1F4E3D;
@@ -11,7 +17,9 @@
   --radius-md: 10px;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -25,6 +33,11 @@ body {
   padding: 3rem 2rem;
 }
 
+/* =========================================================
+   BLOQUE 2: CONTENEDOR, CABECERA Y FILTROS
+   Estructura el encabezado de paquetes, filtros y botón
+   de acceso rápido al carrito.
+   ========================================================= */
 .paquetes-wrap {
   max-width: 1340px;
   margin: 0 auto;
@@ -62,7 +75,6 @@ h2 {
   font-size: 0.95rem;
 }
 
-/* Filtros */
 .filtros-bar {
   display: flex;
   flex-wrap: wrap;
@@ -92,7 +104,18 @@ h2 {
   border-color: var(--primary);
 }
 
-/* Misma distribución que Destinos: 4 columnas en escritorio */
+.btn-carrito {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+}
+
+/* =========================================================
+   BLOQUE 3: GRILLA DE PAQUETES Y TARJETAS
+   4 columnas en escritorio, 2 en tablet y 1 en móvil.
+   ========================================================= */
 .paquetes-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -115,7 +138,6 @@ h2 {
   }
 }
 
-/* Tarjeta limpia estilo Destinos */
 .paquete-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -149,7 +171,6 @@ h2 {
   transform: scale(1.04);
 }
 
-/* Etiqueta inferior izquierda sobre la foto (similar a Destinos) */
 .chip-lugar {
   position: absolute;
   bottom: 10px;
@@ -220,6 +241,11 @@ h2 {
   gap: 0.35rem;
 }
 
+/* =========================================================
+   BLOQUE 4: BOTONES Y MODALES (<dialog>)
+   Estilos compartidos para detalle, reserva, carrito, pago
+   y confirmación.
+   ========================================================= */
 .btn-outline,
 .btn-solid {
   padding: 0.42rem 0.7rem;
@@ -251,11 +277,12 @@ h2 {
   background: var(--primary-hover);
 }
 
-/* Modal de itinerario */
 .paquete-modal {
   border: none;
   border-radius: var(--radius-lg);
   max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
   width: 92%;
   margin: auto;
   padding: 0;
@@ -298,4 +325,157 @@ h2 {
 
 .itinerario-lista li {
   margin-bottom: 0.45rem;
+}
+
+/* =========================================================
+   BLOQUE 5: FORMULARIO DE RESERVA Y RESUMEN DE PRECIO
+   Inputs, filas de pasajeros y caja de cálculo.
+   ========================================================= */
+#modal-reserva {
+  max-width: 520px;
+}
+
+#modal-reserva .modal-contenido {
+  padding: 2rem;
+}
+
+#modal-reserva form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+#modal-reserva input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  background: var(--surface);
+}
+
+#modal-reserva input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+#modal-reserva input[readonly] {
+  background: var(--bg-page);
+}
+
+.reserva-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.resumen-reserva {
+  background: var(--surface-soft);
+  padding: 1.25rem;
+  border-radius: 12px;
+  margin-top: 1.5rem;
+}
+
+.resumen-reserva p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.9rem;
+}
+
+.resumen-reserva hr {
+  border: none;
+  border-top: 1px solid #C8D9CD;
+  margin: 1rem 0;
+}
+
+.resumen-reserva h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+#total-reserva,
+#total-carrito,
+#total-pago {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.reserva-nota {
+  margin-top: 0.8rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.btn-confirmar {
+  width: 100%;
+  padding: 0.9rem;
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   BLOQUE 6: CARRITO, MÉTODOS DE PAGO Y CONFIRMACIÓN
+   Estilos completados para ítems del carrito, radios de pago
+   y resumen de compra simulada.
+   ========================================================= */
+.item-carrito {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.item-carrito p {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin: 0.25rem 0;
+}
+
+.metodo-pago {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  margin-top: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.metodo-pago input[type="radio"] {
+  accent-color: var(--primary);
+}
+
+.confirmacion-reserva,
+#detalle-confirmacion {
+  padding: 1rem;
+  margin-top: 1rem;
+  background: var(--surface-soft);
+  border-radius: 12px;
+}
+
+.confirmacion-reserva h3 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.confirmacion-reserva p,
+#detalle-confirmacion p {
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
 }

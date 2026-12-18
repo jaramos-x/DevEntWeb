@@ -1,3 +1,7 @@
+// =========================================================
+// BLOQUE 1: CATÁLOGO DE PAQUETES Y FORMATO
+// Datos base de los 8 paquetes turísticos y formato en soles.
+// =========================================================
 const PAQUETES_DATA = [
   {
     id: "cusco-magico",
@@ -135,11 +139,84 @@ const PAQUETES_DATA = [
   }
 ];
 
+const CLAVE_CARRITO = "landandes_carrito_v1";
+
+const formatoMoneda = new Intl.NumberFormat("es-PE", {
+  style: "currency",
+  currency: "PEN"
+});
+
+// =========================================================
+// BLOQUE 2: REFERENCIAS DEL DOM Y ESTADO DEL CARRITO
+// Se inicializa carrito antes de registrar eventos.
+// =========================================================
 const grid = document.getElementById("grid-paquetes");
 const botonesFiltro = document.querySelectorAll(".filtro-btn");
 const modal = document.getElementById("modal-detalle");
 const modalBody = document.getElementById("modal-body");
 
+const modalReserva = document.getElementById("modal-reserva");
+const formReserva = document.getElementById("form-reserva");
+const adultosInput = document.getElementById("reserva-adultos");
+const ninosInput = document.getElementById("reserva-ninos");
+const precioInput = document.getElementById("reserva-precio");
+const fechaInput = document.getElementById("reserva-fecha");
+
+const btnAbrirCarrito = document.getElementById("abrir-carrito");
+const btnCerrarCarrito = document.getElementById("cerrar-carrito");
+const modalCarrito = document.getElementById("modal-carrito");
+const listaCarrito = document.getElementById("lista-carrito");
+const totalCarritoEl = document.getElementById("total-carrito");
+const contadorCarritoEl = document.getElementById("contador-carrito");
+
+const btnPagar = document.getElementById("btn-pagar");
+const btnCerrarPago = document.getElementById("cerrar-pago");
+const modalPago = document.getElementById("modal-pago");
+const formPago = document.getElementById("form-pago");
+const totalPagoEl = document.getElementById("total-pago");
+
+const modalConfirmacion = document.getElementById("modal-confirmacion");
+const detalleConfirmacion = document.getElementById("detalle-confirmacion");
+const btnCerrarConfirmacion = document.getElementById("cerrar-confirmacion");
+
+let carrito = cargarCarrito();
+
+// =========================================================
+// BLOQUE 3: PERSISTENCIA DEL CARRITO (localStorage)
+// Carga, guarda y notifica cambios a otras pestañas o al
+// documento padre cuando se ejecuta dentro de un iframe.
+// =========================================================
+function cargarCarrito() {
+  try {
+    const raw = localStorage.getItem(CLAVE_CARRITO);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function guardarCarrito() {
+  localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+  renderizarCarrito();
+
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ accion: "carritoActualizado", clave: CLAVE_CARRITO }, "*");
+  }
+}
+
+function obtenerTotalCarrito() {
+  return carrito.reduce((acc, item) => acc + Number(item.total || 0), 0);
+}
+
+function obtenerTotalItems() {
+  return carrito.reduce((acc, item) => acc + Number(item.pasajeros || 1), 0);
+}
+
+// =========================================================
+// BLOQUE 4: RENDERIZADO Y FILTROS DE PAQUETES
+// Dibuja las tarjetas según la categoría seleccionada.
+// =========================================================
 function renderizarPaquetes(categoria = "todos") {
   const filtrados = categoria === "todos"
     ? PAQUETES_DATA
@@ -161,8 +238,8 @@ function renderizarPaquetes(categoria = "todos") {
             <strong>${paquete.precio}</strong>
           </div>
           <div class="card-actions">
-            <button class="btn-outline" type="button" onclick="abrirDetalle('${paquete.id}')">Ver</button>
-            <button class="btn-solid" type="button" onclick="reservarPaquete('${paquete.destinoReserva}')">Reservar</button>
+            <button class="btn-outline" type="button" data-ver="${paquete.id}">Ver</button>
+            <button class="btn-solid" type="button" data-reservar="${paquete.id}">Reservar</button>
           </div>
         </div>
       </div>
@@ -174,6 +251,19 @@ function renderizarPaquetes(categoria = "todos") {
   }
 }
 
+grid?.addEventListener("click", (e) => {
+  const btnVer = e.target.closest("[data-ver]");
+  if (btnVer) {
+    abrirDetalle(btnVer.dataset.ver);
+    return;
+  }
+
+  const btnReservar = e.target.closest("[data-reservar]");
+  if (btnReservar) {
+    reservarPaquete(btnReservar.dataset.reservar);
+  }
+});
+
 botonesFiltro.forEach(btn => {
   btn.addEventListener("click", () => {
     botonesFiltro.forEach(b => b.classList.remove("is-active"));
@@ -182,7 +272,11 @@ botonesFiltro.forEach(btn => {
   });
 });
 
-window.abrirDetalle = function(id) {
+// =========================================================
+// BLOQUE 5: MODAL DE DETALLE / ITINERARIO
+// Muestra la descripción e itinerario completo del paquete.
+// =========================================================
+window.abrirDetalle = function (id) {
   const paquete = PAQUETES_DATA.find(p => p.id === id);
   if (!paquete) return;
 
@@ -192,7 +286,7 @@ window.abrirDetalle = function(id) {
         <span class="card-meta-top">${paquete.lugar} · ${paquete.duracion}</span>
         <h3>${paquete.titulo}</h3>
       </div>
-      <button class="btn-cerrar" type="button" aria-label="Cerrar" onclick="modal.close()">✕</button>
+      <button class="btn-cerrar" type="button" id="cerrar-detalle" aria-label="Cerrar">✕</button>
     </div>
     <p class="card-desc">${paquete.descripcion}</p>
     <h4>Itinerario:</h4>
@@ -204,23 +298,243 @@ window.abrirDetalle = function(id) {
         <span>Desde</span>
         <strong>${paquete.precio}</strong>
       </div>
-      <button class="btn-solid" type="button" onclick="modal.close(); reservarPaquete('${paquete.destinoReserva}')">
+      <button class="btn-solid" type="button" id="reservar-desde-detalle">
         Reservar paquete →
       </button>
     </div>
   `;
+
+  document.getElementById("cerrar-detalle")?.addEventListener("click", () => modal.close());
+  document.getElementById("reservar-desde-detalle")?.addEventListener("click", () => {
+    modal.close();
+    reservarPaquete(paquete.id);
+  });
+
   modal.showModal();
 };
 
-modal.addEventListener("click", (e) => {
+modal?.addEventListener("click", (e) => {
   if (e.target === modal) modal.close();
 });
 
-window.reservarPaquete = function(destino) {
-  window.parent.postMessage({
-    accion: "irAReservas",
-    destino: destino
-  }, "*");
+// =========================================================
+// BLOQUE 6: SISTEMA DE RESERVA DE PAQUETES
+// Calcula totales en vivo, valida pasajeros y agrega al carrito.
+// =========================================================
+window.reservarPaquete = function (id) {
+  const paquete = PAQUETES_DATA.find(p => p.id === id);
+  if (!paquete) return;
+
+  formReserva.reset();
+  document.getElementById("confirmacion-reserva").hidden = true;
+  formReserva.hidden = false;
+
+  document.getElementById("reserva-paquete").value = paquete.titulo;
+  precioInput.value = Number(paquete.precio.replace(/[^\d]/g, ""));
+
+  const hoy = new Date();
+  hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+  fechaInput.min = hoy.toISOString().split("T")[0];
+
+  calcularTotal();
+  modalReserva.showModal();
 };
 
+function calcularTotal() {
+  const precio = Number(precioInput.value);
+  const adultos = Number(adultosInput.value);
+  const ninos = Number(ninosInput.value);
+  const pasajeros = adultos + ninos;
+
+  const cantidadesValidas =
+    Number.isInteger(adultos) &&
+    Number.isInteger(ninos) &&
+    adultos >= 1 &&
+    ninos >= 0 &&
+    pasajeros <= 30;
+
+  if (!cantidadesValidas) {
+    document.getElementById("total-pasajeros").textContent = "Cantidad no válida";
+    document.getElementById("total-reserva").textContent = "Revisar pasajeros";
+    return null;
+  }
+
+  const total = precio * pasajeros;
+  document.getElementById("precio-unitario").textContent = formatoMoneda.format(precio);
+  document.getElementById("total-pasajeros").textContent = pasajeros;
+  document.getElementById("total-reserva").textContent = formatoMoneda.format(total);
+
+  return total;
+}
+
+adultosInput?.addEventListener("input", calcularTotal);
+ninosInput?.addEventListener("input", calcularTotal);
+
+formReserva?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const total = calcularTotal();
+  if (total === null) {
+    alert("Ingresa una cantidad válida de pasajeros.");
+    return;
+  }
+  if (!formReserva.reportValidity()) return;
+
+  const nombre = document.getElementById("reserva-nombre").value.trim();
+  const correo = document.getElementById("reserva-correo").value.trim();
+  const paquete = document.getElementById("reserva-paquete").value;
+  const fecha = fechaInput.value;
+  const adultos = Number(adultosInput.value);
+  const ninos = Number(ninosInput.value);
+  const pasajeros = adultos + ninos;
+
+  carrito.push({
+    paquete,
+    nombre,
+    correo,
+    fecha,
+    adultos,
+    ninos,
+    pasajeros,
+    total
+  });
+  guardarCarrito();
+
+  const confirmacion = document.getElementById("confirmacion-reserva");
+  confirmacion.replaceChildren();
+
+  const titulo = document.createElement("h3");
+  titulo.textContent = "¡Reserva agregada al carrito!";
+  confirmacion.appendChild(titulo);
+
+  [
+    ["Cliente", nombre],
+    ["Paquete", paquete],
+    ["Fecha", fecha],
+    ["Adultos", adultos],
+    ["Niños", ninos],
+    ["Total", formatoMoneda.format(total)]
+  ].forEach(([etiqueta, valor]) => {
+    const parrafo = document.createElement("p");
+    const negrita = document.createElement("strong");
+    negrita.textContent = etiqueta + ": ";
+    parrafo.appendChild(negrita);
+    parrafo.appendChild(document.createTextNode(valor));
+    confirmacion.appendChild(parrafo);
+  });
+
+  const aviso = document.createElement("p");
+  aviso.textContent = "Se sincronizó con tu carrito en esta y otras pestañas abiertas.";
+  confirmacion.appendChild(aviso);
+
+  formReserva.hidden = true;
+  confirmacion.hidden = false;
+});
+
+document.getElementById("cerrar-reserva")?.addEventListener("click", () => modalReserva.close());
+modalReserva?.addEventListener("click", (e) => {
+  if (e.target === modalReserva) modalReserva.close();
+});
+
+// =========================================================
+// BLOQUE 7: CARRITO, PAGO SIMULADO Y SINCRONIZACIÓN
+// Renderiza ítems, permite quitar, pagar y escuchar storage.
+// =========================================================
+function renderizarCarrito() {
+  if (contadorCarritoEl) {
+    contadorCarritoEl.textContent = obtenerTotalItems();
+  }
+
+  const total = obtenerTotalCarrito();
+  if (totalCarritoEl) totalCarritoEl.textContent = formatoMoneda.format(total);
+  if (totalPagoEl) totalPagoEl.textContent = formatoMoneda.format(total);
+
+  if (!listaCarrito) return;
+
+  if (carrito.length === 0) {
+    listaCarrito.innerHTML = `<p class="card-desc">Tu carrito está vacío.</p>`;
+    return;
+  }
+
+  listaCarrito.innerHTML = carrito.map((item, idx) => `
+    <div class="item-carrito">
+      <div>
+        <strong>${item.paquete}</strong>
+        <p>${item.nombre} · Fecha: ${item.fecha} · Pasajeros: ${item.pasajeros} (${item.adultos} ad / ${item.ninos} ni)</p>
+        <strong>${formatoMoneda.format(item.total)}</strong>
+      </div>
+      <button type="button" class="btn-outline" data-quitar="${idx}">Quitar</button>
+    </div>
+  `).join("");
+}
+
+listaCarrito?.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-quitar]");
+  if (!btn) return;
+  carrito.splice(Number(btn.dataset.quitar), 1);
+  guardarCarrito();
+});
+
+btnAbrirCarrito?.addEventListener("click", () => {
+  renderizarCarrito();
+  modalCarrito?.showModal();
+});
+
+btnCerrarCarrito?.addEventListener("click", () => modalCarrito?.close());
+modalCarrito?.addEventListener("click", (e) => {
+  if (e.target === modalCarrito) modalCarrito.close();
+});
+
+btnPagar?.addEventListener("click", () => {
+  if (carrito.length === 0) {
+    alert("Agrega al menos un paquete antes de continuar.");
+    return;
+  }
+  renderizarCarrito();
+  modalCarrito?.close();
+  modalPago?.showModal();
+});
+
+btnCerrarPago?.addEventListener("click", () => modalPago?.close());
+modalPago?.addEventListener("click", (e) => {
+  if (e.target === modalPago) modalPago.close();
+});
+
+formPago?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const metodo = new FormData(formPago).get("metodo-pago");
+  const totalPagado = obtenerTotalCarrito();
+
+  if (detalleConfirmacion) {
+    detalleConfirmacion.innerHTML = `
+      <p><strong>Método de pago:</strong> ${metodo}</p>
+      <p><strong>Reservas incluidas:</strong> ${carrito.length}</p>
+      <p><strong>Total simulado:</strong> ${formatoMoneda.format(totalPagado)}</p>
+    `;
+  }
+
+  carrito = [];
+  guardarCarrito();
+  formPago.reset();
+  modalPago?.close();
+  modalConfirmacion?.showModal();
+});
+
+btnCerrarConfirmacion?.addEventListener("click", () => modalConfirmacion?.close());
+modalConfirmacion?.addEventListener("click", (e) => {
+  if (e.target === modalConfirmacion) modalConfirmacion.close();
+});
+
+window.addEventListener("storage", (event) => {
+  if (event.key === CLAVE_CARRITO) {
+    carrito = cargarCarrito();
+    renderizarCarrito();
+  }
+});
+
+// =========================================================
+// BLOQUE 8: INICIALIZACIÓN
+// Renderiza el catálogo y el estado inicial del carrito.
+// =========================================================
 renderizarPaquetes();
+renderizarCarrito();

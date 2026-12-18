@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="es">
 <head>
+  <!-- =========================================================
+       BLOQUE 1: METADATOS, FUENTES Y RECURSOS DE PAQUETES
+       Configura codificación, viewport, tipografías y carga
+       diferida de paquetes.js.
+       ========================================================= -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paquetes | LandAndes</title>
@@ -8,9 +13,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="paquetes.css">
+  <script src="reserva.js" defer></script>
   <script src="paquetes.js" defer></script>
 </head>
 <body>
+  <!-- =========================================================
+       BLOQUE 2: CABECERA, FILTROS Y GRILLA DE PAQUETES
+       Contiene título, filtros por categoría, botón del carrito
+       con contador en vivo y el contenedor #grid-paquetes.
+       ========================================================= -->
   <div class="paquetes-wrap">
     <header class="paquetes-header">
       <div>
@@ -25,13 +36,168 @@
         <button class="filtro-btn" type="button" data-categoria="cultura">Cultura &amp; Historia</button>
         <button class="filtro-btn" type="button" data-categoria="naturaleza">Selva &amp; Costa</button>
       </div>
+
+      <button type="button" class="btn-solid btn-carrito" id="abrir-carrito">
+        🛒 Mi carrito (<span id="contador-carrito" aria-live="polite">0</span>)
+      </button>
     </header>
 
-    <div class="paquetes-grid" id="grid-paquetes"></div>
+    <main>
+      <div class="paquetes-grid" id="grid-paquetes"></div>
+    </main>
   </div>
 
-  <dialog class="paquete-modal" id="modal-detalle">
+  <!-- =========================================================
+       BLOQUE 3: MODAL DE DETALLE / ITINERARIO
+       Se rellena dinámicamente desde paquetes.js al pulsar "Ver".
+       ========================================================= -->
+  <dialog class="paquete-modal" id="modal-detalle" aria-label="Detalle del paquete">
     <div class="modal-contenido" id="modal-body"></div>
+  </dialog>
+
+  <!-- =========================================================
+       BLOQUE 4: MODAL DE RESERVA
+       Calcula pasajeros y total; al enviar guarda en carrito.
+       ========================================================= -->
+  <dialog class="paquete-modal" id="modal-reserva" aria-labelledby="titulo-modal-reserva">
+    <div class="modal-contenido">
+      <div class="modal-top">
+        <div>
+          <span class="eyebrow">LandAndes</span>
+          <h2 id="titulo-modal-reserva">Reserva tu experiencia</h2>
+        </div>
+        <button type="button" class="btn-cerrar" id="cerrar-reserva" aria-label="Cerrar reserva">✕</button>
+      </div>
+
+      <form id="form-reserva">
+        <label for="reserva-paquete">Paquete seleccionado</label>
+        <input type="text" id="reserva-paquete" readonly>
+        <input type="hidden" id="reserva-precio">
+
+        <label for="reserva-nombre">Nombre completo</label>
+        <input type="text" id="reserva-nombre" required>
+
+        <label for="reserva-correo">Correo electrónico</label>
+        <input type="email" id="reserva-correo" required>
+
+        <label for="reserva-fecha">Fecha de viaje</label>
+        <input type="date" id="reserva-fecha" required>
+
+        <div class="reserva-fila">
+          <div>
+            <label for="reserva-adultos">Adultos</label>
+            <input type="number" id="reserva-adultos" min="1" max="30" value="1" required>
+          </div>
+          <div>
+            <label for="reserva-ninos">Niños</label>
+            <input type="number" id="reserva-ninos" min="0" max="29" value="0" required>
+          </div>
+        </div>
+
+        <div class="resumen-reserva">
+          <p>Precio por persona: <strong id="precio-unitario"></strong></p>
+          <p>Total de pasajeros: <strong id="total-pasajeros"></strong></p>
+          <hr>
+          <h3>Total: <span id="total-reserva"></span></h3>
+        </div>
+
+        <p class="reserva-nota">
+          Tarifa estimada: adultos y niños pagan el mismo precio base. Sujeta a disponibilidad.
+        </p>
+
+        <button type="submit" class="btn-solid btn-confirmar">Agregar al carrito</button>
+      </form>
+
+      <div id="confirmacion-reserva" class="confirmacion-reserva" role="status" aria-live="polite" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       BLOQUE 5: MODAL DE CARRITO
+       Lista reservas guardadas, permite quitar y pasar a pago.
+       ========================================================= -->
+  <dialog class="paquete-modal" id="modal-carrito" aria-labelledby="titulo-modal-carrito">
+    <div class="modal-contenido">
+      <div class="modal-top">
+        <div>
+          <span class="eyebrow">LANDANDES</span>
+          <h2 id="titulo-modal-carrito">Mi carrito de viajes</h2>
+        </div>
+        <button type="button" class="btn-cerrar" id="cerrar-carrito" aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <div id="lista-carrito"></div>
+
+      <div class="resumen-reserva">
+        <h3>Total: <span id="total-carrito">S/ 0.00</span></h3>
+      </div>
+
+      <button type="button" class="btn-solid btn-confirmar" id="btn-pagar">Continuar con el pago</button>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       BLOQUE 6: MODAL DE PAGO SIMULADO
+       Selecciona método de pago académico y limpia el carrito.
+       ========================================================= -->
+  <dialog class="paquete-modal" id="modal-pago" aria-labelledby="titulo-modal-pago">
+    <div class="modal-contenido">
+      <div class="modal-top">
+        <div>
+          <span class="eyebrow">LANDANDES</span>
+          <h2 id="titulo-modal-pago">Finalizar compra</h2>
+        </div>
+        <button type="button" class="btn-cerrar" id="cerrar-pago" aria-label="Cerrar pago">✕</button>
+      </div>
+
+      <form id="form-pago">
+        <p>Selecciona un método de pago:</p>
+
+        <label class="metodo-pago">
+          <input type="radio" name="metodo-pago" value="Tarjeta" required>
+          Tarjeta de crédito o débito
+        </label>
+
+        <label class="metodo-pago">
+          <input type="radio" name="metodo-pago" value="Yape">
+          Yape
+        </label>
+
+        <label class="metodo-pago">
+          <input type="radio" name="metodo-pago" value="Plin">
+          Plin
+        </label>
+
+        <div class="resumen-reserva">
+          <h3>Total: <span id="total-pago">S/ 0.00</span></h3>
+        </div>
+
+        <button type="submit" class="btn-solid btn-confirmar">Simular pago</button>
+
+        <p class="reserva-nota">
+          Simulación académica. No se realizan transacciones bancarias reales.
+        </p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- =========================================================
+       BLOQUE 7: MODAL DE CONFIRMACIÓN
+       Muestra el comprobante demostrativo de la compra.
+       ========================================================= -->
+  <dialog class="paquete-modal" id="modal-confirmacion" aria-labelledby="titulo-modal-confirmacion">
+    <div class="modal-contenido">
+      <span class="eyebrow">LANDANDES</span>
+      <h2 id="titulo-modal-confirmacion">¡Compra simulada exitosamente!</h2>
+
+      <div id="detalle-confirmacion"></div>
+
+      <p class="reserva-nota">
+        Esta confirmación es demostrativa y no representa un pago real.
+      </p>
+
+      <button type="button" class="btn-solid btn-confirmar" id="cerrar-confirmacion">Finalizar</button>
+    </div>
   </dialog>
 </body>
 </html>

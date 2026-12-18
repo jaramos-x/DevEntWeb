@@ -1,0 +1,520 @@
+/* =========================================================
+   BLOQUE 1: VARIABLES DE DISEÑO Y RESET BASE
+   Define la paleta de LandAndes, radios y normalización
+   para evitar desbordes dentro del modal o iframe.
+   ========================================================= */
+:root {
+  --bg-page: #F6F6F2;
+  --surface: #FFFFFF;
+  --surface-soft: #EAF3ED;
+  --text-main: #18221D;
+  --text-muted: #5C6862;
+  --primary: #1F4E3D;
+  --primary-hover: #163A2D;
+  --danger: #B42318;
+  --danger-soft: #FEF3F2;
+  --border: #E5E7E0;
+  --radius-lg: 16px;
+  --radius-md: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: transparent;
+  color: var(--text-main);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* =========================================================
+   BLOQUE 2: VENTANA FLOTANTE (MODAL) Y BACKDROP
+   Permanece oculta hasta que se activa; al abrirse flota
+   sobre el área disponible y permite scroll interno.
+   ========================================================= */
+.planifica-modal[hidden] {
+  display: none;
+}
+
+.planifica-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.planifica-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(24, 34, 29, 0.58);
+  backdrop-filter: blur(2px);
+}
+
+.planifica-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.planifica-dialog {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+}
+
+/* =========================================================
+   BLOQUE 3: CABECERA DEL MODAL Y TIPOGRAFÍA
+   Organiza el título, subtítulo y botones superiores.
+   ========================================================= */
+.planifica-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-bottom: 0.3rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+}
+
+h1 {
+  font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.header-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+/* =========================================================
+   BLOQUE 4: GRILLA PRINCIPAL (CONFIGURADOR + RESUMEN)
+   Dos columnas en escritorio; respeta el atributo hidden.
+   ========================================================= */
+.planifica-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.planifica-grid[hidden],
+.mis-reservas-box[hidden] {
+  display: none;
+}
+
+.panel-controles,
+.resumen-card,
+.mis-reservas-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+/* =========================================================
+   BLOQUE 5: CONTROLES DEL FORMULARIO
+   Estilos de inputs, rango, chips, tarjetas de alojamiento,
+   extras y filas de datos del viajero.
+   ========================================================= */
+.bloque {
+  margin-bottom: 1.35rem;
+}
+
+.bloque > label,
+.bloque > span,
+.bloque > .bloque-titulo,
+.label-fila label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+}
+
+.label-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+select,
+.panel-controles input[type="date"],
+.panel-controles input[type="text"],
+.panel-controles input[type="tel"],
+.panel-controles input[type="email"],
+.panel-controles input[type="number"] {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  background-color: var(--surface);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+select:focus,
+.panel-controles input[type="date"]:focus,
+.panel-controles input[type="text"]:focus,
+.panel-controles input[type="tel"]:focus,
+.panel-controles input[type="email"]:focus,
+.panel-controles input[type="number"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(31, 78, 61, 0.12);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.chips-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip-btn {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text-main);
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.chip-btn:hover {
+  border-color: var(--primary);
+}
+
+.chip-btn.is-active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--surface);
+}
+
+.opciones-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+.opcion-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background-color: var(--surface);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.opcion-card input {
+  display: none;
+}
+
+.opcion-card span {
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.opcion-card small {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+.opcion-card.is-selected {
+  border-color: var(--primary);
+  background-color: var(--surface-soft);
+}
+
+.extras-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.extra-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.86rem;
+  cursor: pointer;
+  background-color: var(--surface);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.extra-item input[type="checkbox"] {
+  accent-color: var(--primary);
+}
+
+.extra-item:has(input[type="checkbox"]:checked) {
+  border-color: var(--primary);
+  background-color: var(--surface-soft);
+}
+
+.extra-item span {
+  flex: 1;
+}
+
+.fila-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.fila-2 > div {
+  min-width: 0;
+}
+
+.fila-2 label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+/* =========================================================
+   BLOQUE 6: BOTONES Y MENSAJES DE ESTADO
+   Botones contorno, sólidos, ancho completo y avisos.
+   ========================================================= */
+.btn-outline,
+.btn-solid {
+  padding: 0.62rem 1rem;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-outline {
+  background-color: var(--surface);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-solid {
+  background-color: var(--primary);
+  color: var(--surface);
+  border: 1px solid var(--primary);
+}
+
+.btn-solid:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-full {
+  width: 100%;
+  padding: 0.82rem 1rem;
+}
+
+.mensaje-estado {
+  margin-top: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-soft);
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+/* =========================================================
+   BLOQUE 7: RESUMEN EN VIVO E ITINERARIO SUGERIDO
+   Métricas de precio y listado diario de actividades.
+   ========================================================= */
+.resumen-card h2 {
+  font-size: 1.25rem;
+  margin-top: 0.2rem;
+}
+
+.resumen-card h3 {
+  font-size: 0.95rem;
+  margin-top: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.metricas-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-soft);
+}
+
+.metricas-box > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.metricas-box span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.metricas-box strong {
+  font-size: 0.98rem;
+}
+
+.metricas-box .destacado {
+  color: var(--primary);
+  font-size: 1.08rem;
+}
+
+.itinerario-preview {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.itinerario-preview li {
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--bg-page);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   BLOQUE 8: CARRITO / MIS RESERVAS REGISTRADAS
+   Tarjetas de reservas guardadas con acciones de mantener
+   o eliminar.
+   ========================================================= */
+.mis-reservas-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.lista-reservas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.reserva-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  background-color: var(--bg-page);
+}
+
+.reserva-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.reserva-precio {
+  color: var(--primary);
+  font-size: 1rem;
+}
+
+.reserva-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.reserva-acciones [data-eliminar-reserva]:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background-color: var(--danger-soft);
+}
+
+/* =========================================================
+   BLOQUE 9: RESPONSIVE
+   Adapta columnas y tarjetas a tablets y móviles.
+   ========================================================= */
+@media (max-width: 900px) {
+  .planifica-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .planifica-modal {
+    padding: 0.75rem;
+  }
+
+  .planifica-dialog {
+    padding: 1rem;
+  }
+
+  .opciones-grid,
+  .fila-2,
+  .metricas-box {
+    grid-template-columns: 1fr;
+  }
+}

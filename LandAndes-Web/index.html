@@ -34,9 +34,10 @@
         <a href="#reservas">Reservas</a>
         <a href="#destinos">Destinos</a>
         <a href="#paquetes">Paquetes</a>
+
         <a href="#nosotros">Nosotros</a>
         <a href="#consejos">Consejos</a>
-        <a class="nav-cta" href="#reservas" rel="">Planifica tu viaje <span aria-hidden="true">↗</span></a>
+        <a class="nav-cta" href="#planifica">Planifica tu viaje <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -230,17 +231,16 @@
 
 
     <!-- PUNTO DE ENGANCHE: tu compañero puede crear aquí la sección de destinos y conservar id="destinos". -->
-
-    <!--DESTINOS: INICIO SECCIÓN DESTINOS -->
+    
     <section id="destinos" style="width: 100%; background-color: #F6F6F2;">
       <iframe 
         src="destinos/index.html" 
-        style="width: 100%; height: 800px; border: none; display: block; overflow: hidden;"
+        style="width: 100%; height: 670px; border: none; display: block; overflow: hidden;"
         scrolling="no"
         title="Destinos para descubrir">
       </iframe>
     </section>
-      <!--DESTINOS: FIN SECCIÓN DESTINOS -->
+
     
       <!--PAQUETES: INICIO SECCIÓN PAQUETES -->
     <section id="paquetes" style="width: 100%; background-color: #F6F6F2;padding-top: 3rem; padding-bottom: 1.5rem;">
@@ -252,8 +252,20 @@
         title="Paquetes turísticos LandAndes">
       </iframe>
     </section>
-    <!--PAQUETES: FIN SECCIÓN PAQUETES -->
-
+   
+     <!-- PLANIFICA TU VIAJE: INICIO -->
+  
+     <section id="planifica" style="width: 100%; background-color: #F6F6F2; padding-top: 2rem; padding-bottom: 1.5rem;">
+    <iframe
+    id="iframePlanifica"
+    src="paquetes/Planifica/planifica.html"
+    hidden
+    style="position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 9990; background: transparent;"
+    title="Planifica tu viaje LandAndes">
+    </iframe>
+</section>
+    
+    <!-- PLANIFICA TU VIAJE: FIN -->
 <!-- PUNTO DE ENGANCHE: tu compañero puede crear aquí la sección de nosotros y conservar id="nosotros". -->
     <section id="nosotros" style="width: 100%; background-color: #F6F6F2;">
       <iframe 
@@ -317,22 +329,55 @@ function ajustarAlturaPaquetes() {
 iframePaquetes.onload = ajustarAlturaPaquetes;
 window.addEventListener('resize', ajustarAlturaPaquetes);
 
-// Comportamiento dinámico para el botón CTA "Planifica tu viaje"
+// Comportamiento dinámico para el botón CTA "Planifica tu viaje" (ventana flotante)
+const iframePlanifica = document.getElementById('iframePlanifica');
 const btnPlanifica = document.querySelector('.nav-cta');
-if (btnPlanifica) {
-  btnPlanifica.addEventListener('click', (e) => {
-    const seccionPaquetes = document.getElementById('paquetes');
-    if (seccionPaquetes) {
-      e.preventDefault();
-      seccionPaquetes.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-      // Actualizar clase .active en el menú superior
-      document.querySelectorAll('.main-nav a:not(.nav-cta)').forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#paquetes');
-      });
-    }
+function abrirPlanificaModal(accion = 'abrirPlanifica') {
+  if (!iframePlanifica) return;
+  iframePlanifica.hidden = false;
+  document.body.style.overflow = 'hidden';
+
+  const enviar = () => {
+    iframePlanifica.contentWindow?.postMessage({ accion }, '*');
+  };
+
+  if (iframePlanifica.contentDocument?.readyState === 'complete') {
+    enviar();
+  } else {
+    iframePlanifica.addEventListener('load', enviar, { once: true });
+  }
+}
+
+if (btnPlanifica && iframePlanifica) {
+  btnPlanifica.addEventListener('click', (e) => {
+    e.preventDefault();
+    abrirPlanificaModal('abrirPlanifica');
+
+    document.querySelectorAll('.main-nav a:not(.nav-cta)').forEach((link) => {
+      link.classList.remove('active');
+    });
   });
 }
+
+window.addEventListener('message', (event) => {
+  const data = event.data;
+  if (!data || typeof data !== 'object') return;
+
+  if (data.accion === 'planificaAbierto' && iframePlanifica) {
+    iframePlanifica.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  if (data.accion === 'planificaCerrado' && iframePlanifica) {
+    iframePlanifica.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  if (data.accion === 'irAConsultaReserva') {
+    abrirPlanificaModal('abrirCarritoPlanifica');
+  }
+});
   </script>
 </body>
 
