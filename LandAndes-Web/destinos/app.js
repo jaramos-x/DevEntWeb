@@ -116,7 +116,7 @@ const destinosPeru = [
     etiqueta: "Amazonas",
     titulo: "Fortaleza entre nubes",
     resumen: "Descubre murallas ancestrales y cataratas gigantes en el bosque.",
-    imagen: "img/kuelap.jpg",
+    imagen: "img/Kuelap.jpg",
     lugarExacto: "Fortaleza de Kuélap y Catarata de Gocta",
     ubicacion: "Chachapoyas, Amazonas",
     descripcion: "Construida por la cultura Chachapoyas en lo alto de los Andes amazónicos, Kuélap destaca por sus murallas de hasta 20 metros y recintos circulares rodeados de bosque.",
