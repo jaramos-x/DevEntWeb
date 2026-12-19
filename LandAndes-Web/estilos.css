@@ -1086,3 +1086,178 @@ h1 em {
     animation-iteration-count: 1 !important;
   }
 }
+
+-------------------------FOOTER---------------------------
+  .site-footer {
+  --bg-footer: #ffffff;
+  --text-main: #181c18;         
+  --text-muted: #686b66;
+  --accent-green: #3a7a42;      
+  --accent-green-icon: #2d6a3e; 
+  --accent-green-bg: #eff4ed;   
+  --border-subtle: #e6e7e2;
+
+  background-color: var(--bg-footer);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  border-top: 1px solid var(--border-subtle);
+  padding: 64px 24px 32px 24px;
+}
+
+.site-footer .footer-wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.site-footer .footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Logo idéntico al header */
+.site-footer .footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+
+.site-footer .footer-logo-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--accent-green-bg);
+  color: var(--accent-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.site-footer .footer-logo-text {
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-main); 
+}
+
+.site-footer .footer-logo-text span {
+  color: var(--accent-green); 
+}
+
+.site-footer .footer-tagline {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0 0 20px 0;
+  max-width: 300px;
+}
+
+/* Iconos sociales */
+.site-footer .footer-socials {
+  display: flex;
+  gap: 10px;
+}
+
+.site-footer .footer-socials a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.site-footer .footer-socials a:hover {
+  background-color: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Columnas de enlaces */
+.site-footer .footer-col h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-main);
+  margin: 0 0 16px 0;
+}
+
+.site-footer .footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.site-footer .footer-col li,
+.site-footer .footer-col a {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-footer .footer-col a:hover {
+  color: var(--accent-green);
+}
+
+/* Botón WhatsApp */
+.site-footer .footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background-color: var(--accent-green-bg);
+  color: var(--accent-green) !important;
+  font-size: 0.84rem !important;
+  font-weight: 700;
+  white-space: nowrap; 
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+.site-footer .footer-cta:hover {
+  background-color: var(--accent-green);
+  color: #ffffff !important;
+}
+
+/* Barra inferior legal */
+.site-footer .footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.site-footer .footer-bottom p {
+  margin: 0;
+}
+
+.site-footer .footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.site-footer .footer-legal a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}

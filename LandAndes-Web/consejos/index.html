@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consejos para viajar mejor</title>
+  <!-- Enlace a la hoja de estilos aparte -->
+   <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <section class="consejos" id="consejos">
+    <div class="section-wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Ideas para tu próxima aventura</span>
+          <h2>Consejos para viajar mejor</h2>
+          <p>Un poco de inspiración antes de hacer las maletas.</p>
+        </div>
+
+        <div class="tips-filter" role="tablist" aria-label="Filtrar consejos">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="imagen">Guías</button>
+          <button class="filter-btn" data-filter="video">Videos</button>
+        </div>
+      </div>
+
+      <div class="tips">
+        <!-- Tarjeta 1: Imagen -->
+        <article class="tip-card" data-type="imagen">
+          <div class="tip-media">
+            <img src="qllevar.jpg" alt="Paisaje" loading="lazy">
+          </div>
+          <div class="tip-body">
+            <span class="tip-meta">GUÍA DE VIAJE · 5 MIN</span>
+            <h3>Qué llevar para recorrer los Andes</h3>
+            <p>Capas cómodas, protección solar y algunos básicos para disfrutar cada parada.</p>
+            <button class="tip-action" data-modal-target="guia-andes">Leer guía →</button>
+          </div>
+  
+       <!-- Contenido completo para el modal -->   
+      <template id="guia-andes"> 
+        <h3>Qué llevar para recorrer los Andes</h3>
+      <ul class="modal-list">                               
+  <li><strong>Ropa en capas:</strong> Camisetas térmicas transpirables (evita el algodón), un polar o chaqueta de plumas para abrigarte y una casaca impermeable/cortavientos.</li>
+  <li><strong>Calzado de trekking:</strong> Botas o zapatillas impermeables con buen agarre y ya amoldadas para evitar ampollas.</li>
+  <li><strong>Accesorios para el frío:</strong> Gorro de lana, guantes, bufanda tubular (<em>Buff</em>) y medias térmicas.</li>
+  <li><strong>Protección solar extrema:</strong> Bloqueador FPS 50+, gafas de sol con filtro UV, sombrero y bálsamo labial (la radiación en altura es muy fuerte incluso con nubes).</li>
+  <li><strong>Salud y altitud:</strong> Pastillas para el soroche (mal de altura), analgésicos básicos, caramelos de coca o limón y parches para ampollas.</li>
+  <li><strong>Hidratación y energía:</strong> Botella reutilizable (mínimo 1.5 L), frutos secos, chocolates o barras energéticas.</li>
+  <li><strong>Equipo esencial:</strong> Mochila pequeña (20-30 L) con cobertor de lluvia, batería externa (<em>power bank</em>, ya que el frío descarga rápido los celulares) y linterna frontal.</li>
+  <li><strong>Efectivo y extras:</strong> Billetes de baja denominación en moneda local y papel higiénico o toallitas húmedas para las rutas.</li>
+  </ul>
+  </template>  
+        </article>
+
+        <!-- Tarjeta 2: Video + Guía de fechas -->
+<article class="tip-card" data-type="video">
+  <div class="tip-media video-container" data-video-src="cuzco.mov">
+    <img src="valle.jpg" alt="Vista" loading="lazy">
+    <button class="play-btn" aria-label="Reproducir video sobre cuándo visitar Cusco y el Valle Sagrado">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+      </svg>
+    </button>
+    <span class="media-badge">VIDEO · TEMPORADAS</span>
+  </div>
+
+  <div class="tip-body">
+    <span class="tip-meta">DESTINOS · 4 MIN</span>
+    <h3>Cuándo visitar Cusco y el Valle Sagrado</h3>
+    <p>Una guía sencilla para elegir tus fechas y aprovechar tus días en la región.</p>
+    <div class="tip-actions-row">
+      <button class="tip-action trigger-video">Ver video →</button>
+      <button class="tip-action tip-action-secondary" data-modal-target="guia-cusco-fechas">Leer guía</button>
+    </div>
+  </div>
+
+  <!-- Contenido en viñetas para el modal -->
+  <template id="guia-cusco-fechas">
+    <h3>Cuándo visitar Cusco y el Valle Sagrado</h3>
+    <ul class="modal-list">
+      <li><strong>Temporada seca (abril a octubre):</strong> Días mayormente soleados y cielos despejados, ideal para caminatas y vistas panorámicas. Las noches y madrugadas son frías.</li>
+      <li><strong>Meses intermedios (abril, mayo, septiembre y octubre):</strong> Ofrecen el mejor equilibrio entre buen clima, paisajes verdes o dorados y menos aglomeraciones que en pleno invierno.</li>
+      <li><strong>Temporada alta y fiestas (junio a agosto):</strong> Clima muy estable y celebraciones como el Inti Raymi (24 de junio); requiere reservar boletos y trenes con meses de anticipación.</li>
+      <li><strong>Temporada de lluvias (noviembre a marzo):</strong> Lluvias frecuentes por las tardes, pero mañanas frescas, montañas muy verdes, menos turistas y tarifas más flexibles.</li>
+      <li><strong>Consejo práctico:</strong> Empieza tu itinerario durmiendo las primeras noches en el Valle Sagrado (menor altitud que Cusco) para aclimatarte cómodamente.</li>
+    </ul>
+  </template>
+</article>
+
+        <!-- Tarjeta 3: Experiencias -->
+<article class="tip-card" data-type="imagen">
+  <div class="tip-media">
+    <img src="tour.jpg" alt="Viajeros" loading="lazy">
+  </div>
+  <div class="tip-body">
+    <span class="tip-meta">EXPERIENCIAS · 3 MIN</span>
+    <h3>Cómo elegir un tour local</h3>
+    <p>Qué preguntar para encontrar una experiencia segura, cercana y bien organizada.</p>
+    <button class="tip-action" data-modal-target="guia-tour-local">
+      Leer consejos →
+    </button>
+  </div>
+
+  <!-- Contenido completo para el modal -->
+  <template id="guia-tour-local">
+    <h3>Cómo elegir un tour local</h3>
+    <ul class="modal-list">
+      <li><strong>Guías oficiales y locales:</strong> Verifica que los guías estén acreditados y conozcan la historia, cultura y rutas de la zona de primera mano.</li>
+      <li><strong>Tamaño del grupo:</strong> Pregunta cuántas personas van por salida; los grupos reducidos (8 a 12 viajeros) ofrecen un trato más cercano y flexible.</li>
+      <li><strong>Qué incluye realmente:</strong> Confirma si el precio cubre entradas a sitios arqueológicos, transporte, alimentación o equipos especiales para evitar gastos sorpresa.</li>
+      <li><strong>Seguridad y soporte:</strong> Asegúrate de que el transporte cuente con permisos vigentes, botiquín de primeros auxilios y protocolos claros ante cambios de clima o altura.</li>
+      <li><strong>Ritmo del recorrido:</strong> Consulta el nivel de exigencia física y los tiempos en cada parada para elegir una ruta acorde a tu condición.</li>
+      <li><strong>Impacto positivo:</strong> Prioriza operadores que trabajen directamente con comunidades, artesanos y emprendimientos familiares de la región.</li>
+      <li><strong>Políticas de reprogramación:</strong> Revisa con cuánta anticipación puedes cambiar de fecha o cancelar sin penalidades ante cualquier imprevisto.</li>
+    </ul>
+  </template>
+</article>
+      </div>
+    </div>
+
+    <!-- Modal de lectura rápida -->
+    <div class="tip-modal" id="tip-modal" aria-hidden="true">
+      <div class="tip-modal-box">
+        <button class="modal-close" id="modal-close" aria-label="Cerrar ventana">&times;</button>
+        <span class="tip-meta">CONSEJO DE VIAJE</span>
+        <div id="modal-content"></div>
+  </div>
+</div>
+
+  <!-- Enlace al archivo JavaScript aparte -->
+  <script src="script.js" defer></script>
+</body>
+</html>
