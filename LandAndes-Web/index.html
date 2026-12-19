@@ -256,7 +256,7 @@
    
      <!-- PLANIFICA TU VIAJE: INICIO -->
   
-     <section id="planifica" style="width: 100%; background-color: #F6F6F2; padding-top: 2rem; padding-bottom: 1.5rem;">
+     <section>
     <iframe
     id="iframePlanifica"
     src="paquetes/Planifica/planifica.html"
@@ -273,7 +273,7 @@
       <iframe 
         id="iframeNosotros"     
         src="nosotros/index.html" 
-        style="width: 100%; height: 980px; border: none; display: block;"
+        style="width: 100%; height: 760px; border: none; display: block;"
         scrolling="no"
         title="Nosotros">
       </iframe>
@@ -285,7 +285,7 @@
       <iframe 
         id="iframeConsejos"     
         src="consejos/index.html" 
-        style="width: 100%; height: 980px; border: none; display: block;"
+        style="width: 100%; height: 850px; border: none; display: block;"
         scrolling="no"
         title="Consejos">
       </iframe>
@@ -423,10 +423,10 @@ function abrirPlanificaModal(accion = 'abrirPlanifica') {
     iframePlanifica.contentWindow?.postMessage({ accion }, '*');
   };
 
-  if (document.readyState === 'complete') {
+  if (iframePlanifica.contentDocument?.readyState === 'complete') {
     enviar();
   } else {
-    window.addEventListener('load', enviar, { once: true });
+    iframePlanifica.addEventListener('load', enviar, { once: true });
   }
 }
 
