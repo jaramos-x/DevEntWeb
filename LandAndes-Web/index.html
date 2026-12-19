@@ -423,10 +423,10 @@ function abrirPlanificaModal(accion = 'abrirPlanifica') {
     iframePlanifica.contentWindow?.postMessage({ accion }, '*');
   };
 
-  if (iframePlanifica.contentDocument?.readyState === 'complete') {
+  if (document.readyState === 'complete') {
     enviar();
   } else {
-    iframePlanifica.addEventListener('load', enviar, { once: true });
+    window.addEventListener('load', enviar, { once: true });
   }
 }
 
